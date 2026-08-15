@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Anime | Premium Streaming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Space Grotesk', 'sans-serif'] },
+                    colors: { anime: '#ff0055', dark: '#0a0a0c' }
+                }
+            }
+        }
+    </script>
+    <style>
+        .anime-card:hover .overlay { opacity: 1; transform: translateY(0); }
+        .glass-nav { background: rgba(10, 10, 12, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 0, 85, 0.2); }
+        .neon-glow { box-shadow: 0 0 20px rgba(255, 0, 85, 0.4); }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #ff0055; border-radius: 10px; }
+        #anime-container { transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+    </style>
+</head>
+<body class="bg-dark text-white font-sans overflow-x-hidden">
+
+    <!-- _________________NAVBAR__________________ -->
+    <nav class="fixed top-0 w-full z-50 glass-nav px-8 py-4 flex justify-between items-center transition-all duration-300">
+        <div class="text-3xl font-bold tracking-tighter text-anime uppercase italic">Zenith<span class="text-white">Anime</span></div>
+        <div class="hidden md:flex gap-10 font-medium">
+            <a href="#" class="nav-link hover:text-anime transition-all">Trending</a>
+            <a href="#" class="nav-link hover:text-anime transition-all">Seasonal</a>
+            <a href="#" class="nav-link hover:text-anime transition-all">Movies</a>
+            <a href="#" class="nav-link hover:text-anime transition-all">Community</a>
+        </div>
+        <div class="flex gap-4">
+            <button class="bg-anime px-6 py-2 rounded-full font-bold text-sm neon-glow hover:scale-105 transition-all">Join Pro</button>
+        </div>
+    </nav>
+
+    <!-- _________________Hero-Section__________________ -->
+    <section id="hero" class="relative h-[85vh] flex items-end p-12 overflow-hidden">
+        <img src="./Download.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50 hero-img">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+        <div class="relative z-10 max-w-3xl">
+            <span class="bg-anime/20 text-anime border border-anime/50 px-3 py-1 rounded text-xs font-bold uppercase tracking-widest">Featured Today</span>
+            <h1 class="text-6xl md:text-8xl font-bold leading-none mt-4 mb-6">Cyberpunk: <br>Edgerunners</h1>
+            <div class="flex gap-4">
+                <button class="bg-white text-black px-10 py-4 rounded-xl font-black uppercase flex items-center gap-2 hover:bg-anime hover:text-white transition-all">▶ Watch Now</button>
+                <button class="bg-white/10 backdrop-blur-md px-10 py-4 rounded-xl font-black border border-white/10">+ My List</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- _________________Bento-Categories__________________ -->
+    <section class="py-20 px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[200px]">
+            <div class="md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden relative group cursor-pointer border border-white/5">
+                <img src="./images (1).jfif" class="absolute w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent p-8 flex flex-col justify-end">
+                    <h3 class="text-3xl font-bold">New Releases</h3>
+                    <p class="text-gray-400">Summer 2026 Collection</p>
+                </div>
+            </div>
+            <div class="bg-anime rounded-3xl p-8 flex flex-col justify-center border border-white/10">
+                <h3 class="text-4xl font-black">50% OFF</h3>
+                <p class="font-bold opacity-80 uppercase text-xs tracking-widest">Premium Yearly</p>
+            </div>
+            <div class="bg-zinc-900 rounded-3xl p-8 border border-white/5 flex items-center justify-between group cursor-pointer">
+                <span class="text-xl font-bold">Action Genres</span>
+                <span class="text-anime text-2xl group-hover:translate-x-2 transition-transform">→</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- _________________Trending-Slider__________________ -->
+    <section class="py-10 px-8 overflow-x-hidden">
+        <div class="flex justify-between items-end mb-10 max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold">Trending <span class="text-anime">Now</span></h2>
+            <div class="flex gap-2">
+                <button id="prev" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-anime transition-all">←</button>
+                <button id="next" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-anime transition-all">→</button>
+            </div>
+        </div>
+        <div id="anime-container" class="flex gap-6 cursor-grab">
+            <!-- Cards will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- _________________Live-Schedule__________________ -->
+    <section class="py-20 px-8 max-w-7xl mx-auto">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+            <h2 class="text-3xl font-bold tracking-tight">Live Airing <span class="text-gray-500 font-light">Japan Standard Time</span></h2>
+        </div>
+        <div class="flex flex-col gap-4">
+            <div class="schedule-item group flex items-center gap-6 p-4 glass rounded-2xl hover:bg-white/5 transition-all cursor-pointer border-l-4 border-transparent hover:border-anime">
+                <span class="text-2xl font-black text-gray-700 group-hover:text-anime transition-colors">18:30</span>
+                <div class="flex-1">
+                    <h4 class="font-bold text-lg">Kaiju No. 8</h4>
+                    <p class="text-sm text-gray-500">Episode 12 • Production I.G</p>
+                </div>
+                <div class="hidden md:block">
+                    <span class="px-4 py-1 rounded-full border border-white/10 text-xs">Action / Sci-Fi</span>
+                </div>
+                <button class="bg-white/5 p-3 rounded-xl hover:bg-anime transition-all">🔔</button>
+            </div>
+            <div class="schedule-item group flex items-center gap-6 p-4 glass rounded-2xl hover:bg-white/5 transition-all cursor-pointer border-l-4 border-anime bg-anime/5">
+                <span class="text-2xl font-black text-anime">20:00</span>
+                <div class="flex-1">
+                    <h4 class="font-bold text-lg">Demon Slayer: Hashira Training Arc</h4>
+                    <p class="text-sm text-gray-500 italic">Streaming Live Now</p>
+                </div>
+                <div class="bg-anime px-3 py-1 rounded text-[10px] font-bold animate-bounce">LIVE</div>
+            </div>
+            <!-- More items here as per your original code -->
+        </div>
+    </section>
+
+    <!-- _________________Character-Spotlight__________________ -->
+    <section class="relative py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative z-10">
+                <h2 class="text-anime font-black italic tracking-widest mb-4">CHARACTER SPOTLIGHT</h2>
+                <h3 class="text-7xl font-black leading-none mb-6">Satoru<br>Gojo</h3>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed">The strongest Jujutsu Sorcerer in the world. Known for his "Limitless" technique.</p>
+                <div class="flex gap-8 stats">
+                    <div><span class="block text-3xl font-bold">99+</span><span class="text-xs text-gray-600 uppercase">Power</span></div>
+                    <div><span class="block text-3xl font-bold">S+</span><span class="text-xs text-gray-600 uppercase">Rank</span></div>
+                    <div><span class="block text-3xl font-bold">Infinity</span><span class="text-xs text-gray-600 uppercase">Ability</span></div>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute inset-0 bg-anime/20 blur-[120px] rounded-full scale-75 group-hover:scale-110 transition-transform duration-1000"></div>
+                <img src="./goju.avif" class="character-img relative z-10 rounded-[40px] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 transform hover:-rotate-3 hover:scale-105">
+            </div>
+        </div>
+    </section>
+
+    <!-- _________________Community-Poll__________________ -->
+    <section class="py-20 px-8">
+        <div class="max-w-3xl mx-auto glass p-10 rounded-[40px] text-center border-anime/30 bg-gradient-to-br from-dark to-zinc-900">
+            <h2 class="text-2xl font-bold mb-2">Community Battle</h2>
+            <p class="text-gray-500 mb-10 text-sm italic">Who would win in a 1v1 fight?</p>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="poll-option cursor-pointer group" data-votes="65">
+                    <div class="h-40 rounded-2xl overflow-hidden border-2 border-transparent group-hover:border-anime transition-all mb-4">
+                        <img src="./Goku-Ultra-Instinct.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-bold">Goku</span>
+                    <div class="mt-2 text-xs text-gray-600 vote-count">65%</div>
+                </div>
+                <div class="poll-option cursor-pointer group" data-votes="35">
+                    <div class="h-40 rounded-2xl overflow-hidden border-2 border-transparent group-hover:border-blue-500 transition-all mb-4">
+                        <img src="./saitama.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-bold">Saitama</span>
+                    <div class="mt-2 text-xs text-gray-600 vote-count">35%</div>
+                </div>
+            </div>
+            <div class="mt-10 h-2 w-full bg-white/5 rounded-full overflow-hidden flex">
+                <div class="poll-bar-1 h-full bg-anime transition-all duration-1000" style="width: 65%"></div>
+                <div class="poll-bar-2 h-full bg-blue-500 transition-all duration-1000" style="width: 35%"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- _________________Video-Modal (The Player)__________________ -->
+    <div id="video-modal" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4">
+        <button id="close-video" class="absolute top-5 right-5 z-[110] text-white text-3xl hover:text-anime">✕</button>
+        <div class="flex flex-col md:flex-row w-full max-w-6xl h-[85vh] bg-zinc-900 rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+            <!-- Video Area -->
+            <div class="flex-[2.5] bg-black flex items-center">
+                <video id="main-player" controls class="w-full h-full">
+                    <source id="video-source" src="" type="video/mp4">
+                </video>
+            </div>
+            <!-- Sidebar -->
+            <div class="flex-1 border-l border-white/5 bg-zinc-950/50 backdrop-blur-xl flex flex-col h-full">
+                <div class="p-6 border-b border-white/10">
+                    <h3 id="modal-show-title" class="font-bold text-xl text-white">Episodes</h3>
+                </div>
+                <div id="episode-list" class="flex-1 overflow-y-auto">
+                    <!-- JS Episodes here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- _________________Footer__________________ -->
+    <footer class="bg-zinc-950 border-t border-white/5 pt-20 pb-10 px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div class="col-span-2">
+                <div class="text-3xl font-bold text-anime mb-6 underline decoration-white">ZENITH</div>
+                <p class="text-gray-500 max-w-sm">The ultimate platform for high-fidelity anime streaming.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-white">Browse</h4>
+                <ul class="text-gray-500 space-y-4">
+                    <li>Live Chart</li>
+                    <li>Random Anime</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-20 text-gray-700 text-xs tracking-[0.4em] uppercase">© 2026 ZENITH ANIME • ALL RIGHTS RESERVED</div>
+    </footer>
+
+    <!-- _________________JavaScript-Logic__________________ -->
+    
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

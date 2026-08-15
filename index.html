@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        dark: '#050505',
+                        primary: '#6366f1',
+                        secondary: '#00d4ff',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .bento-card:hover { transform: translateY(-5px); border-color: rgba(99, 102, 241, 0.4); transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-dark text-white antialiased">
+    <!-- _________________NAVBAR__________________ -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-50 glass rounded-full px-6 py-3 flex justify-between items-center">
+    <div class="text-xl font-extrabold tracking-tighter">SELOMIC<span class="text-primary">.</span></div>
+    
+    <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#showcase" class="hover:text-white transition-colors">Showcase</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+    </div>
+
+    <button class="bg-white text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-primary hover:text-white transition-all">
+        Get Started
+    </button>
+</nav>
+
+<!-- _________________Home__________________ -->
+<section id="home" class="relative min-height-[100vh] flex flex-col items-center justify-center pt-32 pb-20 overflow-hidden">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/20 blur-[120px] animate-pulse-slow"></div>
+    <div class="relative z-10 text-center px-6">
+        <span class="text-primary font-bold tracking-[0.3em] text-xs uppercase mb-4 block">Engineered for Excellence</span>
+        <h1 class="text-5xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-6">
+            Build Faster.<br>
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Scale Higher.</span>
+        </h1>
+        <p class="text-gray-400 max-w-xl mx-auto text-lg md:text-xl mb-10">
+            A production-ready framework for building high-performance SaaS interfaces with pixel-perfect accuracy.
+        </p>
+        <div class="flex gap-4 justify-center">
+            <button class="bg-primary px-8 py-4 rounded-2xl font-bold hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-all">Start Building</button>
+            <button class="glass px-8 py-4 rounded-2xl font-bold">Documentation</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- _________________Percent__________________ -->
+<section id="features" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[240px]">
+        
+        <div class="md:col-span-2 md:row-span-2 glass rounded-[32px] p-8 bento-card relative overflow-hidden">
+            <h3 class="text-2xl font-bold mb-2">Core Engine v3</h3>
+            <p class="text-gray-400">Our flagship processing unit built for extreme speed.</p>
+            <div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary/10 rounded-tl-full blur-2xl"></div>
+        </div>
+
+        <div class="md:col-span-2 glass rounded-[32px] p-8 bento-card">
+            <h3 class="text-xl font-bold mb-2">Cloud Integration</h3>
+            <p class="text-gray-400 text-sm">Sync your data across all nodes instantly.</p>
+        </div>
+
+        <div class="glass rounded-[32px] p-8 bento-card">
+            <h3 class="text-xl font-bold mb-2">Security</h3>
+            <div class="h-2 w-full bg-gray-800 rounded-full mt-4"><div class="w-full h-full bg-primary rounded-full"></div></div>
+        </div>
+
+        <div class="md:col-span-1 glass rounded-[32px] p-8 bento-card">
+            <h3 class="text-xl font-bold mb-2">Global API</h3>
+            <p class="text-gray-400 text-sm">0.2ms Latency.</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section id="pricing" class="py-24 text-center px-6">
+    <div class="max-w-4xl mx-auto glass p-12 rounded-[40px] border-primary/20">
+        <h2 class="text-4xl font-bold mb-6">Unleash the Power.</h2>
+        <div class="text-6xl font-black mb-8">$49<span class="text-lg text-gray-500 font-medium">/month</span></div>
+        <button class="bg-white text-black w-full max-w-xs py-4 rounded-2xl font-bold hover:scale-105 transition-transform">Get Started Now</button>
+    </div>
+</section>
+
+<footer class="border-t border-white/5 py-20 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12">
+        <div class="col-span-2">
+            <div class="text-2xl font-bold mb-6">SELOMIC<span class="text-primary">.</span></div>
+            <p class="text-gray-500 max-w-sm">The world's first fully autonomous design system for web developers who demand perfection.</p>
+        </div>
+        <div>
+            <h4 class="font-bold mb-6">Resources</h4>
+            <ul class="text-gray-500 space-y-4 text-sm">
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Components</a></li>
+                <li><a href="#">Changelog</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold mb-6">Social</h4>
+            <div class="flex gap-4">
+                <div class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-primary transition-all cursor-pointer">𝕏</div>
+                <div class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-primary transition-all cursor-pointer">GH</div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll logic and Scroll-based Navbar Resize
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('w-[95%]', 'top-4');
+            nav.classList.remove('w-[90%]', 'top-6');
+        } else {
+            nav.classList.add('w-[90%]', 'top-6');
+            nav.classList.remove('w-[95%]', 'top-4');
+        }
+    });
+</script>
+<script src="app.js"></script>
+</body>
+</html>
